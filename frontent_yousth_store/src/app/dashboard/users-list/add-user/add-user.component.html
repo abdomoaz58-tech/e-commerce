@@ -1,0 +1,9 @@
+<form [formGroup]="userForm" (ngSubmit)="save()" class="user-form">
+  <input formControlName="name" placeholder="Full Name">
+  <input formControlName="email" placeholder="Email">
+  <select formControlName="role">
+    <option value="user">User</option>
+    <option value="admin">Admin</option>
+  </select>
+  <button type="submit">Create User</button>
+</form>

@@ -1,0 +1,86 @@
+<div class="mesh-bg min-h-screen">
+  <div class="container animate-fade-in order-history-container">
+    <div class="header-section">
+      <h2 class="section-title">My Orders <i class="fa-solid fa-box-open text-primary"></i></h2>
+      <p class="section-subtitle">View and manage your recent orders.</p>
+    </div>
+
+    @if (isLoading()) {
+      <div class="glass-panel text-center loading-state">
+        <i class="fa-solid fa-circle-notch fa-spin fa-3x mb-3 text-primary"></i>
+        <h3>Loading your orders...</h3>
+      </div>
+    }
+
+    @if (!isLoading() && orders().length === 0) {
+      <div class="glass-panel text-center empty-state">
+        <i class="fa-solid fa-receipt fa-4x mb-4 text-muted"></i>
+        <h3>No orders found</h3>
+        <p class="text-muted mb-4">You haven't placed any orders yet. Start shopping to see your orders here.</p>
+        <a routerLink="/products" class="btn btn-primary"><i class="fa-solid fa-store"></i> Browse Products</a>
+      </div>
+    }
+
+    @if (!isLoading() && orders().length > 0) {
+      <div class="orders-list">
+        @for (order of orders(); track order.orderId) {
+          <div class="glass-panel order-card">
+            <div class="order-header">
+              <div class="order-id-group">
+                <span class="order-label">Order ID</span>
+                <span class="order-id">#{{ order.orderId }}</span>
+              </div>
+              <div class="order-status-group">
+                <span class="badge" [ngClass]="{
+                  'badge-warning': order.orderStatus === 'Pending',
+                  'badge-info': order.orderStatus === 'Prepared',
+                  'badge-primary': order.orderStatus === 'Shipped',
+                  'badge-success': order.orderStatus === 'Received',
+                  'badge-danger': order.orderStatus === 'Rejected' || order.orderStatus.includes('Cancelled')
+                }">
+                  {{ order.orderStatus }}
+                </span>
+                @if (order.orderStatus === 'Pending') {
+                  <button class="btn-cancel" (click)="cancelOrder(order._id || order.id)">
+                    <i class="fa-solid fa-xmark"></i> Cancel Order
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="order-body">
+              <div class="order-meta glass-panel-dark">
+                <div class="meta-item">
+                  <span class="meta-label"><i class="fa-regular fa-calendar"></i> Date Placed</span>
+                  <span class="meta-value">{{ order.createdAt | date:'medium' }}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label"><i class="fa-solid fa-money-bill-wave"></i> Total Price</span>
+                  <span class="meta-value text-secondary font-bold">${{ order.totalPrice }}</span>
+                </div>
+              </div>
+
+              <div class="order-products">
+                <h5 class="products-title"><i class="fa-solid fa-box"></i> Items in this order</h5>
+                <div class="products-grid">
+                  @for (prod of order.Products; track prod.productId) {
+                    <div class="product-item">
+                      <div class="product-icon"><i class="fa-solid fa-cube"></i></div>
+                      <div class="product-info">
+                        <span class="product-id">ID: {{ prod.productId }}</span>
+                        <div class="product-details">
+                          <span class="product-qty">Qty: {{ prod.Quantity }}</span>
+                          <span class="product-price">${{ prod.Price }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

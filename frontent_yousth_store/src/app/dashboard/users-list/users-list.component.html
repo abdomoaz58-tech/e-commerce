@@ -1,0 +1,21 @@
+
+<div class="container">
+  <h2>Manage Users</h2>
+  <app-add-user (userAdded)="loadUsers()"></app-add-user>
+  
+  <table class="user-table">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      @for (user of users(); track user._id) {
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role | titlecase }}</td>
+          <td><button (click)="removeUser(user._id)" class="del-btn">Delete</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

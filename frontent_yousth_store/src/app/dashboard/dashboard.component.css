@@ -1,0 +1,42 @@
+/* Dashboard Soft Neumorphism Layout */
+.dashboard-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--color-background);
+}
+
+.dashboard-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 100;
+}
+
+.dashboard-main-content {
+  flex-grow: 1;
+  padding: 2rem 3rem;
+  overflow-y: auto;
+  min-height: 100vh;
+  max-width: calc(100vw - 280px);
+}
+
+@media (max-width: 992px) {
+  .dashboard-shell {
+    flex-direction: column;
+  }
+  
+  .dashboard-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .dashboard-main-content {
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+}

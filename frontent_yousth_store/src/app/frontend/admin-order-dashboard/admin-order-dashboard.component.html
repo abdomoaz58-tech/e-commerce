@@ -1,0 +1,48 @@
+<div class="container-fluid py-4">
+  <h2 class="mb-4">Admin Order Dashboard</h2>
+  <div *ngIf="isLoading()" class="text-center">Loading all orders...</div>
+
+  <div class="table-responsive" *ngIf="!isLoading() && orders().length > 0">
+    <table class="table table-striped table-hover align-middle shadow-sm rounded">
+      <thead class="table-dark">
+        <tr>
+          <th>Order ID</th>
+          <th>User ID</th>
+          <th>Total Price</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders()">
+          <td>{{ order.orderId }}</td>
+          <td>{{ order.userId }}</td>
+          <td>${{ order.totalPrice }}</td>
+          <td>{{ order.createdAt | date:'short' }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'bg-warning text-dark': order.orderStatus === 'Pending',
+              'bg-info text-dark': order.orderStatus === 'Prepared',
+              'bg-primary': order.orderStatus === 'Shipped',
+              'bg-success': order.orderStatus === 'Received',
+              'bg-danger': order.orderStatus === 'Rejected' || order.orderStatus.includes('Cancelled')
+            }">{{ order.orderStatus }}</span>
+          </td>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <select class="form-select form-select-sm w-auto" [(ngModel)]="order.newStatusSelection">
+                <option *ngFor="let stat of statuses" [value]="stat" [disabled]="stat === order.orderStatus">{{ stat }}</option>
+              </select>
+              <button class="btn btn-sm btn-outline-primary" [disabled]="!order.newStatusSelection" (click)="updateStatus(order._id, order.newStatusSelection)">Update</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div *ngIf="!isLoading() && orders().length === 0" class="alert alert-info">
+    No orders found in the system.
+  </div>
+</div>

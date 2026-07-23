@@ -1,0 +1,23 @@
+<header class="navbar">
+  <div class="logo">Youth Store</div>
+  <nav>
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/account" routerLinkActive="active">Account</a>
+    <a routerLink="/login" routerLinkActive="active">Login</a>
+  </nav>
+  <div class="cart-icon" routerLink="/cart" style="cursor: pointer">
+    <span style="font-size: 20px">🛒</span>
+    @if (cartCount() > 0) {
+      <span class="badge">{{ cartCount() }}</span>
+    }
+  </div>
+  <div class="cart-icon">
+    <!-- بدل الـ img، حط أيقونة نصية بسيطة -->
+    <span style="font-size: 20px">🛒</span>
+
+    @if (cartCount() > 0) {
+      <span class="badge">{{ cartCount() }}</span>
+    }
+  </div>
+</header>

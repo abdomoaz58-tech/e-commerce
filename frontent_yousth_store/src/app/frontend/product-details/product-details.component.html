@@ -1,0 +1,64 @@
+<div class="mesh-bg min-h-screen">
+  <div class="container animate-fade-in details-container">
+    <div class="breadcrumb">
+      <a routerLink="/products" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Products</a>
+    </div>
+
+    @if (product()) {
+      <div class="glass-panel product-details-card">
+        <!-- Image Section -->
+        <div class="details-image-section">
+          <img
+            [src]="'http://localhost:8000' + product()!.ProductImg"
+            [alt]="product()!.name"
+            class="details-img"
+            onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop'"
+          />
+        </div>
+
+        <!-- Information Section -->
+        <div class="details-info-section">
+          <h1 class="details-title">{{ product()!.name }}</h1>
+          <h2 class="details-price">${{ product()!.price.toFixed(2) }}</h2>
+
+          <p class="details-desc">
+            {{ product()!.desc }}
+          </p>
+
+          <div class="details-meta glass-panel-dark">
+            <div class="meta-row">
+              <span class="meta-label">Product ID:</span>
+              <span class="meta-value">{{ product()!.ProductId }}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Availability:</span>
+              <span class="meta-value">
+                @if (product()!.inStock > 0 && product()!.inStock <= 3) {
+                  <span class="badge badge-warning">Low Stock ({{ product()!.inStock }} left)</span>
+                } @else if (product()!.inStock === 0) {
+                  <span class="badge badge-danger">Out of Stock</span>
+                } @else {
+                  <span class="badge badge-success">In Stock ({{ product()!.inStock }} available)</span>
+                }
+              </span>
+            </div>
+          </div>
+
+          <button
+            (click)="addToCart(product()!, 1)"
+            class="btn btn-primary btn-block btn-lg"
+            [disabled]="product()!.inStock <= 0"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            {{ product()!.inStock > 0 ? 'Add to Cart' : 'Out of Stock' }}
+          </button>
+        </div>
+      </div>
+    } @else {
+      <div class="loading-state text-center glass-panel">
+        <i class="fa-solid fa-circle-notch fa-spin fa-3x"></i>
+        <h2>Loading product details...</h2>
+      </div>
+    }
+  </div>
+</div>

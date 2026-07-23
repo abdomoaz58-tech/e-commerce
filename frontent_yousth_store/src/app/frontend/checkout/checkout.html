@@ -1,0 +1,91 @@
+<div class="mesh-bg min-h-screen">
+  <div class="container animate-fade-in checkout-container">
+    <div class="checkout-header">
+      <h2 class="section-title">Secure Checkout <i class="fa-solid fa-shield-check text-primary"></i></h2>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- Shipping Details Form -->
+      <div class="glass-panel shipping-section">
+        <h3><i class="fa-solid fa-truck-fast mr-2"></i> Shipping Details</h3>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input class="form-control" type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" placeholder="John Doe" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone Number *</label>
+            <input class="form-control" type="tel" [ngModel]="phone()" (ngModelChange)="phone.set($event)" placeholder="01xxxxxxxxx" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">City *</label>
+          <input class="form-control" type="text" [ngModel]="city()" (ngModelChange)="city.set($event)" placeholder="Cairo, Tanta, etc." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Detailed Address *</label>
+          <textarea class="form-control" [ngModel]="address()" (ngModelChange)="address.set($event)" placeholder="Street, Building No, Apartment" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Order Notes (Optional)</label>
+          <input class="form-control" type="text" [ngModel]="notes()" (ngModelChange)="notes.set($event)" placeholder="Any special instructions for delivery" />
+        </div>
+
+        <!-- Payment Method -->
+        <div class="payment-box glass-panel-dark">
+          <h4>Payment Method</h4>
+          <div class="cod-option">
+            <input type="radio" checked disabled />
+            <span><i class="fa-solid fa-money-bill-wave text-success"></i> Cash on Delivery (COD)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="glass-panel summary-section">
+        <h3>Order Summary</h3>
+
+        <div class="order-items">
+          @for (item of cartItems(); track item.productId) {
+            <div class="summary-item">
+              <span class="item-name">Product ID: {{ item.productId }} <span class="text-muted">(x{{ item.Quantity }})</span></span>
+              <strong class="item-price">${{ (item.Price * item.Quantity).toFixed(2) }}</strong>
+            </div>
+          }
+        </div>
+
+        <hr class="summary-divider" />
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>${{ totalPrice().toFixed(2) }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span class="text-success">Free</span>
+        </div>
+
+        <hr class="summary-divider" />
+
+        <div class="total-row">
+          <span>Total Amount:</span>
+          <span class="total-price">${{ totalPrice().toFixed(2) }}</span>
+        </div>
+
+        <button 
+          class="btn btn-primary btn-block btn-place-order" 
+          [disabled]="isSubmitting() || cartItems().length === 0"
+          (click)="placeOrder()"
+        >
+          <i class="fa-solid" [class.fa-spinner]="isSubmitting()" [class.fa-spin]="isSubmitting()" [class.fa-check-circle]="!isSubmitting()"></i>
+          {{ isSubmitting() ? 'Processing...' : 'Confirm Order' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

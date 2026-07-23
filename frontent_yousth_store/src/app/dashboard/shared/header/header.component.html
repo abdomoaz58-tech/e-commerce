@@ -1,0 +1,37 @@
+<aside class="sidebar-container">
+  <div class="sidebar-brand">
+    <i class="fa-solid fa-bolt text-primary"></i>
+    <span>Youth Store</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Overview</div>
+    <a routerLink="/dashboard/home" routerLinkActive="active" class="nav-link">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span>Dashboard Home</span>
+    </a>
+
+    <div class="nav-section-title mt-4">Management</div>
+    <a routerLink="/dashboard/products" routerLinkActive="active" class="nav-link">
+      <i class="fa-solid fa-boxes-stacked"></i>
+      <span>Product Catalog</span>
+    </a>
+    <a routerLink="/dashboard/orders" routerLinkActive="active" class="nav-link">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>Orders Management</span>
+    </a>
+    <a routerLink="/dashboard/users" routerLinkActive="active" class="nav-link">
+      <i class="fa-solid fa-users"></i>
+      <span>User Analytics</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a routerLink="/products" class="btn btn-outline-primary btn-block mb-3">
+      <i class="fa-solid fa-store"></i> Back to Store
+    </a>
+    <button (click)="logout()" class="btn btn-danger btn-block">
+      <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+    </button>
+  </div>
+</aside>

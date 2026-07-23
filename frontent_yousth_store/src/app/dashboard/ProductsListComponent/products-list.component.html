@@ -1,0 +1,126 @@
+<div class="mesh-bg min-h-screen admin-dashboard">
+  <div class="container animate-fade-in">
+    <div class="admin-header">
+      <div>
+        <h2 class="section-title">Product Management</h2>
+        <p class="text-muted">Add, update, or remove products from the catalog.</p>
+      </div>
+      <button class="btn btn-primary" (click)="showAddForm.set(!showAddForm())">
+        <i class="fa-solid" [class.fa-plus]="!showAddForm()" [class.fa-xmark]="showAddForm()"></i> 
+        {{ showAddForm() ? 'Cancel' : 'Add New Product' }}
+      </button>
+    </div>
+    
+    @if (showAddForm()) {
+      <div class="glass-panel form-card mb-4 animate-fade-in">
+        <h3 class="mb-4"><i class="fa-solid fa-pen-to-square text-primary"></i> {{ isEditMode() ? 'Update Product' : 'Create New Product' }}</h3>
+        
+        <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="admin-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Product ID (Unique)</label>
+              <input type="text" class="form-control" formControlName="ProductId" placeholder="e.g. PROD-001">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Product Name</label>
+              <input type="text" class="form-control" formControlName="name" placeholder="Enter product name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" formControlName="desc" rows="3" placeholder="Describe the product..."></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Price ($)</label>
+              <input type="number" class="form-control" formControlName="price" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Stock Quantity</label>
+              <input type="number" class="form-control" formControlName="inStock" placeholder="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Product Image</label>
+            <div class="file-upload-wrapper">
+              <input type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control file-input">
+            </div>
+          </div>
+
+          <div class="form-actions mt-4 text-right">
+            <button type="submit" class="btn btn-primary btn-lg" [disabled]="productForm.invalid || (!selectedFile && !isEditMode()) || loading()">
+              <i class="fa-solid" [class.fa-spinner]="loading()" [class.fa-spin]="loading()" [class.fa-save]="!loading()"></i>
+              {{ loading() ? 'Saving...' : 'Save Product' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    }
+
+    <div class="glass-panel table-card">
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Price</th>
+              <th>Stock Status</th>
+              <th>Status</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products(); track product._id) {
+              <tr>
+                <td>
+                  <div class="product-img-mini">
+                    <img [src]="'http://localhost:8000' + product.ProductImg" alt="Product thumbnail" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=200&auto=format&fit=crop'">
+                  </div>
+                </td>
+                <td class="font-bold">{{ product.name }}</td>
+                <td class="text-secondary font-bold">${{ product.price.toFixed(2) }}</td>
+                <td>
+                  @if (product.inStock <= 0) {
+                    <span class="badge badge-danger"><i class="fa-solid fa-circle-xmark"></i> Out of Stock</span>
+                  } @else if (product.inStock < 5) {
+                    <span class="badge badge-warning"><i class="fa-solid fa-triangle-exclamation"></i> Low Stock ({{ product.inStock }})</span>
+                  } @else {
+                    <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> In Stock ({{ product.inStock }})</span>
+                  }
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="product.isActive ? 'badge-success' : 'badge-secondary'">
+                    {{ product.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class="text-right">
+                  <div class="action-buttons">
+                    <button class="btn-icon btn-edit" (click)="openEditForm(product)" title="Edit">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button class="btn-icon btn-delete" (click)="removeProduct(product._id)" title="Delete">
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="text-center empty-state">
+                  <i class="fa-solid fa-box-open fa-3x mb-3 text-muted"></i>
+                  <p>No products found. Start by adding one!</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

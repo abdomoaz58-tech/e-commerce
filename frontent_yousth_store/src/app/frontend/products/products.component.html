@@ -1,0 +1,65 @@
+<div class="mesh-bg min-h-screen">
+  <div class="container animate-fade-in">
+    <div class="catalog-header">
+      <h2 class="section-title">Our Catalog</h2>
+      <div class="filter-bar glass-panel">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" class="form-control" placeholder="Search products...">
+        </div>
+        <div class="filter-actions">
+           <span class="badge badge-primary">All</span>
+           <span class="badge badge-secondary">New Arrivals</span>
+           <span class="badge badge-secondary">Popular</span>
+        </div>
+      </div>
+    </div>
+    
+    @if (loading()) { 
+      <div class="loading-state text-center">
+        <i class="fa-solid fa-circle-notch fa-spin fa-2x"></i>
+        <p>Loading catalog...</p>
+      </div> 
+    }
+    
+    @if (error()) { 
+      <div class="error-banner glass-panel">
+         <i class="fa-solid fa-triangle-exclamation"></i> {{ error() }}
+      </div> 
+    }
+    
+    @if (!loading() && !error()) {
+      <div class="catalog-grid">
+        @for (product of products(); track product._id) {
+          <div class="glass-panel product-card">
+            <a [routerLink]="['/products', product._id]" class="product-link">
+              <div class="product-img-wrapper">
+                 <img [src]="'http://localhost:8000' + product.ProductImg" [alt]="product.name" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop'">
+                 @if (product.inStock > 0 && product.inStock <= 3) {
+                   <span class="badge badge-warning stock-badge">Low Stock</span>
+                 } @else if (product.inStock === 0) {
+                   <span class="badge badge-danger stock-badge">Out of Stock</span>
+                 } @else {
+                   <span class="badge badge-success stock-badge">In Stock</span>
+                 }
+              </div>
+              <div class="product-info">
+                 <h4 class="product-title">{{ product.name }}</h4>
+                 <p class="product-desc">{{ product.desc | slice:0:60 }}{{ product.desc.length > 60 ? '...' : '' }}</p>
+                 <div class="card-footer">
+                    <span class="price-tag">${{ product.price.toFixed(2) }}</span>
+                    <button class="btn-icon" [disabled]="product.inStock === 0"><i class="fa-solid fa-cart-plus"></i></button>
+                 </div>
+              </div>
+            </a>
+          </div>
+        } @empty {
+          <div class="empty-state glass-panel text-center">
+             <i class="fa-solid fa-box-open fa-3x mb-4"></i>
+             <p>No products found in the catalog.</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
