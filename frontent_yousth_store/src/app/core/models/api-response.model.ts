@@ -4,7 +4,6 @@ export interface ApiResponse<T> {
   message?: string;
   count?: number;
 }
-
 export interface CartItem {
   productId: string;
   Quantity: number;

@@ -5,7 +5,6 @@ import { ProductService } from '../../core/services/product.service';
 import { Product } from '../../core/models/product.model';
 import { ConfirmDialogService } from '../../core/services/confirm-dialog.service';
 import { ToastService } from '../../core/services/toast.service';
-
 @Component({
   selector: 'app-product-list',
   standalone: true,
@@ -13,17 +12,14 @@ import { ToastService } from '../../core/services/toast.service';
   template: `
     <div class="product-container">
       <h2>Products List</h2>
-      
       <!-- Loading State -->
       @if (loading()) {
         <p class="loading">Loading products...</p>
       }
-      
       <!-- Error State -->
       @if (error()) {
         <div class="error-banner">{{ error() }}</div>
       }
-      
       <!-- Success State -->
       @if (!loading() && !error()) {
         @if (products().length === 0) {
@@ -63,20 +59,15 @@ export class ProductListComponent implements OnInit {
   private productService = inject(ProductService);
   private confirmDialogService = inject(ConfirmDialogService);
   private toastService = inject(ToastService);
-  
-  // State Management with Signals (Strictly typed, absolutely NO 'any')
   products = signal<Product[]>([]);
   loading = signal<boolean>(false);
   error = signal<string | null>(null);
-
   ngOnInit(): void {
     this.loadProducts();
   }
-
   loadProducts(): void {
     this.loading.set(true);
     this.error.set(null);
-    
     this.productService.getProducts().subscribe({
       next: (data: Product[]) => {
         this.products.set(data);
@@ -89,7 +80,6 @@ export class ProductListComponent implements OnInit {
       }
     });
   }
-
   async deleteProduct(id: string): Promise<void> {
     const isConfirmed = await this.confirmDialogService.confirm({
       title: 'Confirm Delete',

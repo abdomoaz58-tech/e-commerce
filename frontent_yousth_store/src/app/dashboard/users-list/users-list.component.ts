@@ -5,7 +5,6 @@ import { User } from '../../core/models/user.model';
 import { ToastService } from '../../core/services/toast.service';
 import { ConfirmDialogService } from '../../core/services/confirm-dialog.service';
 import { AddUserComponent } from './add-user/add-user.component';
-
 @Component({
   selector: 'app-users-list',
   standalone: true,
@@ -17,14 +16,11 @@ export class UsersListComponent implements OnInit {
   private userService = inject(UserService);
   private toastService = inject(ToastService);
   private confirmDialogService = inject(ConfirmDialogService);
-  
   users = signal<User[]>([]);
   loading = signal<boolean>(false);
-
   ngOnInit(): void {
     this.loadUsers();
   }
-
   loadUsers(): void {
     this.loading.set(true);
     this.userService.getUsers().subscribe({
@@ -36,7 +32,6 @@ export class UsersListComponent implements OnInit {
       }
     });
   }
-
   async removeUser(id: string): Promise<void> {
     const isConfirmed = await this.confirmDialogService.confirm({
       title: 'Confirm Delete',

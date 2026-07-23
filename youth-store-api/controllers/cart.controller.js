@@ -2,7 +2,7 @@ const Cart = require('../models/Cart.model');
 
 const syncCart = async (req, res, next) => {
     try {
-        const userId = req.user.id; // Comes from the JWT payload
+        const userId = req.user.id;
         const { items } = req.body;
 
         let cart = await Cart.findOne({ user: userId });
@@ -39,9 +39,9 @@ const getCart = async (req, res, next) => {
     let isPriceChanged = false;
 
     cart.items.forEach((cartItem) => {
-      const currentActualProduct = cartItem.productId; 
+      const currentActualProduct = cartItem.productId;
       if (currentActualProduct && cartItem.Price !== currentActualProduct.price) {
-          cartItem.Price = currentActualProduct.price; 
+          cartItem.Price = currentActualProduct.price;
           isPriceChanged = true;
       }
     });
@@ -50,8 +50,8 @@ const getCart = async (req, res, next) => {
       await cart.save();
     }
 
-    return res.status(200).json({ 
-      success: true, 
+    return res.status(200).json({
+      success: true,
       isPriceChanged,
       data: cart,
       message: isPriceChanged ? "Some product prices have changed since you added them." : "Cart fetched successfully."
@@ -65,17 +65,16 @@ const getCart = async (req, res, next) => {
 const clearCart = async (req, res, next) => {
   try {
     const userId = req.user.id;
-    
+
     if (!userId) {
       return res.status(401).json({ success: false, message: "Unauthorized" });
     }
 
-    // Find the user's cart and empty the items array
     await Cart.findOneAndUpdate({ user: userId }, { items: [] });
 
-    return res.status(200).json({ 
-      success: true, 
-      message: "Cart cleared successfully" 
+    return res.status(200).json({
+      success: true,
+      message: "Cart cleared successfully"
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });

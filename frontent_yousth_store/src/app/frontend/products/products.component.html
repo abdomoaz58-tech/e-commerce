@@ -14,20 +14,17 @@
         </div>
       </div>
     </div>
-    
     @if (loading()) { 
       <div class="loading-state text-center">
         <i class="fa-solid fa-circle-notch fa-spin fa-2x"></i>
         <p>Loading catalog...</p>
       </div> 
     }
-    
     @if (error()) { 
       <div class="error-banner glass-panel">
          <i class="fa-solid fa-triangle-exclamation"></i> {{ error() }}
       </div> 
     }
-    
     @if (!loading() && !error()) {
       <div class="catalog-grid">
         @for (product of products(); track product._id) {

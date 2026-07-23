@@ -3,10 +3,8 @@
     <div class="breadcrumb">
       <a routerLink="/products" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Products</a>
     </div>
-
     @if (product()) {
       <div class="glass-panel product-details-card">
-        <!-- Image Section -->
         <div class="details-image-section">
           <img
             [src]="'http://localhost:8000' + product()!.ProductImg"
@@ -15,16 +13,12 @@
             onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop'"
           />
         </div>
-
-        <!-- Information Section -->
         <div class="details-info-section">
           <h1 class="details-title">{{ product()!.name }}</h1>
           <h2 class="details-price">${{ product()!.price.toFixed(2) }}</h2>
-
           <p class="details-desc">
             {{ product()!.desc }}
           </p>
-
           <div class="details-meta glass-panel-dark">
             <div class="meta-row">
               <span class="meta-label">Product ID:</span>
@@ -43,7 +37,6 @@
               </span>
             </div>
           </div>
-
           <button
             (click)="addToCart(product()!, 1)"
             class="btn btn-primary btn-block btn-lg"

@@ -6,19 +6,19 @@ const orderSchema = new mongoose.Schema({
     ref: 'User',
     required: true
   },
-  // Added for backward compatibility with old orders
+
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User'
   },
-  orderId: { 
-    type: String, 
-    required: true, 
-    unique: true 
+  orderId: {
+    type: String,
+    required: true,
+    unique: true
   },
-  totalPrice: { 
-    type: Number, 
-    required: true 
+  totalPrice: {
+    type: Number,
+    required: true
   },
   orderStatus: {
     type: String,
@@ -26,19 +26,19 @@ const orderSchema = new mongoose.Schema({
     default: 'Pending'
   },
   Products: [{
-    productId: { 
-      type: mongoose.Schema.Types.ObjectId, 
-      ref: 'Product', 
-      required: true 
+    productId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      required: true
     },
-    Quantity: { 
-      type: Number, 
-      required: true, 
-      min: 1 
+    Quantity: {
+      type: Number,
+      required: true,
+      min: 1
     },
-    Price: { 
-      type: Number, 
-      required: true 
+    Price: {
+      type: Number,
+      required: true
     }
   }],
   UserDetails: {

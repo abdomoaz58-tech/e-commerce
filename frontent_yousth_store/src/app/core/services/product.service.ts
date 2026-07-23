@@ -4,14 +4,11 @@ import { Observable, map, shareReplay } from 'rxjs';
 import { Product } from '../models/product.model';
 import { ApiResponse } from '../models/api-response.model';
 import { environment } from '../../../env/env';
-
 @Injectable({ providedIn: 'root' })
 export class ProductService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/products`;
   private productsCache$: Observable<Product[]> | null = null;
-
-  // DTO Mapper: Centralized translation layer using 'any' to safely parse raw API response
   private mapToProduct(data: any): Product {
     return {
       _id: data._id as string,
@@ -31,12 +28,9 @@ export class ProductService {
       __v: (data.__v as number) || 0,
     };
   }
-
-  /** Call this before re-fetching to force a fresh HTTP request */
   invalidateCache(): void {
     this.productsCache$ = null;
   }
-
   getProducts(): Observable<Product[]> {
     if (!this.productsCache$) {
       this.productsCache$ = this.http.get<ApiResponse<Product[]>>(this.apiUrl).pipe(
@@ -49,25 +43,21 @@ export class ProductService {
     }
     return this.productsCache$;
   }
-
   getProductById(id: string): Observable<Product> {
     return this.http
       .get<ApiResponse<Product>>(`${this.apiUrl}/${id}`)
       .pipe(map((response) => this.mapToProduct(response.data)));
   }
-
   deleteProduct(id: string): Observable<{ message: string }> {
-    this.productsCache$ = null; // Invalidate cache
+    this.productsCache$ = null; 
     return this.http.delete<{ message: string }>(`${this.apiUrl}/${id}`);
   }
-
   addProduct(productData: FormData): Observable<ApiResponse<Product>> {
-    this.productsCache$ = null; // Invalidate cache
+    this.productsCache$ = null; 
     return this.http.post<ApiResponse<Product>>(this.apiUrl, productData);
   }
-
   updateProduct(id: string, formData: FormData): Observable<ApiResponse<Product>> {
-    this.productsCache$ = null; // Invalidate cache
+    this.productsCache$ = null; 
     return this.http.put<ApiResponse<Product>>(`${this.apiUrl}/${id}`, formData);
   }
 }

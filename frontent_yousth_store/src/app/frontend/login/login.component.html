@@ -8,13 +8,11 @@
         <h2 class="auth-title">Welcome Back</h2>
         <p class="auth-subtitle">Login to your account to continue</p>
       </div>
-
       @if (errorMessage()) {
         <div class="error-banner">
           <i class="fa-solid fa-triangle-exclamation"></i> {{ errorMessage() }}
         </div>
       }
-
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
         <div class="form-group">
           <label class="form-label">Email Address</label>
@@ -23,7 +21,6 @@
             <input type="email" class="form-control" formControlName="email" placeholder="you@example.com" />
           </div>
         </div>
-
         <div class="form-group">
           <label class="form-label">Password</label>
           <div class="input-icon-wrapper">
@@ -31,17 +28,14 @@
             <input type="password" class="form-control" formControlName="password" placeholder="••••••••" />
           </div>
         </div>
-
         <div class="auth-actions">
           <a href="#" class="forgot-password">Forgot password?</a>
         </div>
-
         <button type="submit" class="btn btn-primary btn-block btn-lg" [disabled]="loginForm.invalid || isLoading()">
           <i class="fa-solid" [class.fa-spinner]="isLoading()" [class.fa-spin]="isLoading()" [class.fa-right-to-bracket]="!isLoading()"></i>
           {{ isLoading() ? 'Logging in...' : 'Sign In' }}
         </button>
       </form>
-
       <div class="auth-footer text-center">
         <p>Don't have an account? <a routerLink="/signup" class="text-primary font-bold">Sign up</a></p>
       </div>

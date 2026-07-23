@@ -1,25 +1,25 @@
 const mongoose = require('mongoose');
 
 const cartSchema = new mongoose.Schema({
-  user: { 
+  user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
     required: true,
-    unique: true 
+    unique: true
   },
   items: [{
-    productId: { 
-      type: mongoose.Schema.Types.ObjectId, 
-      ref: 'Product', 
-      required: true 
+    productId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      required: true
     },
-    Quantity: { 
-      type: Number, 
-      required: true, 
+    Quantity: {
+      type: Number,
+      required: true,
       min: [1, 'Quantity cannot be less than 1']
     },
-    Price: { 
-      type: Number, 
+    Price: {
+      type: Number,
       required: true
     }
   }]

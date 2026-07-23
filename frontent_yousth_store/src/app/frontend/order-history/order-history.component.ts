@@ -2,7 +2,6 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OrderService } from '../../core/services/Order.service';
 import { ToastService } from '../../core/services/toast.service';
-
 @Component({
   selector: 'app-order-history',
   standalone: true,
@@ -13,14 +12,11 @@ import { ToastService } from '../../core/services/toast.service';
 export class OrderHistoryComponent implements OnInit {
   private orderService = inject(OrderService);
   private toastService = inject(ToastService);
-
   orders = signal<any[]>([]);
   isLoading = signal(true);
-
   ngOnInit() {
     this.loadOrders();
   }
-
   loadOrders() {
     this.isLoading.set(true);
     this.orderService.getUserOrders().subscribe({
@@ -36,15 +32,11 @@ export class OrderHistoryComponent implements OnInit {
       }
     });
   }
-
   cancelOrder(orderId: string) {
     console.log('🚀 [FRONTEND DEBUG 1] User clicked Cancel for Order ID:', orderId);
-
     this.orderService.cancelOrder(orderId).subscribe({
       next: (res) => {
         console.log('✅ [FRONTEND DEBUG 2] Backend response after cancelling:', res);
-        
-        // This is where you usually call loadOrders() to refresh the table
         this.loadOrders(); 
       },
       error: (err) => {

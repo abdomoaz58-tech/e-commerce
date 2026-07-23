@@ -10,48 +10,40 @@
         {{ showAddForm() ? 'Cancel' : 'Add New Product' }}
       </button>
     </div>
-    
     @if (showAddForm()) {
       <div class="glass-panel form-card mb-4 animate-fade-in">
         <h3 class="mb-4"><i class="fa-solid fa-pen-to-square text-primary"></i> {{ isEditMode() ? 'Update Product' : 'Create New Product' }}</h3>
-        
         <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="admin-form">
           <div class="form-grid">
             <div class="form-group">
               <label class="form-label">Product ID (Unique)</label>
               <input type="text" class="form-control" formControlName="ProductId" placeholder="e.g. PROD-001">
             </div>
-
             <div class="form-group">
               <label class="form-label">Product Name</label>
               <input type="text" class="form-control" formControlName="name" placeholder="Enter product name">
             </div>
           </div>
-
           <div class="form-group">
             <label class="form-label">Description</label>
             <textarea class="form-control" formControlName="desc" rows="3" placeholder="Describe the product..."></textarea>
           </div>
-
           <div class="form-grid">
             <div class="form-group">
               <label class="form-label">Price ($)</label>
               <input type="number" class="form-control" formControlName="price" placeholder="0.00">
             </div>
-            
             <div class="form-group">
               <label class="form-label">Stock Quantity</label>
               <input type="number" class="form-control" formControlName="inStock" placeholder="0">
             </div>
           </div>
-
           <div class="form-group">
             <label class="form-label">Product Image</label>
             <div class="file-upload-wrapper">
               <input type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control file-input">
             </div>
           </div>
-
           <div class="form-actions mt-4 text-right">
             <button type="submit" class="btn btn-primary btn-lg" [disabled]="productForm.invalid || (!selectedFile && !isEditMode()) || loading()">
               <i class="fa-solid" [class.fa-spinner]="loading()" [class.fa-spin]="loading()" [class.fa-save]="!loading()"></i>
@@ -61,7 +53,6 @@
         </form>
       </div>
     }
-
     <div class="glass-panel table-card">
       <div class="table-responsive">
         <table class="admin-table">

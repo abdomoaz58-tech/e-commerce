@@ -1,15 +1,15 @@
 const mongoose = require('mongoose');
 
 const reviewSchema = new mongoose.Schema({
-  Text: { 
-    type: String, 
-    required: true 
+  Text: {
+    type: String,
+    required: true
   },
-  Stars: { 
-    type: Number, 
-    required: true, 
-    min: 1, 
-    max: 5 
+  Stars: {
+    type: Number,
+    required: true,
+    min: 1,
+    max: 5
   },
   Status: {
     type: String,

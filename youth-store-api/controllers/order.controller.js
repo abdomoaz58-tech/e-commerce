@@ -2,9 +2,6 @@ const Order = require("../models/Order.model");
 const Product = require("../models/Product.model");
 const Cart = require("../models/Cart.model");
 
-/**
- * 1. Create Order (User Checkout)
- */
 const createOrder = async (req, res) => {
   try {
     const userId = req.user?._id || req.user?.id;
@@ -25,29 +22,25 @@ const createOrder = async (req, res) => {
       });
     }
 
-    // إنشاء رقم طلب فريد
     const orderId =
       "ORD-" + Math.floor(100000 + Math.random() * 900000) + "-" + Date.now();
 
-    // حساب السعر الإجمالي في السيرفر لأمان البيانات
     let totalPrice = 0;
-    
-    // 🛑 Before saving the order, check stock for ALL products
+
     for (const item of products) {
       const product = await Product.findById(item.productId);
       if (!product) {
         return res.status(404).json({ success: false, message: `Product not found.` });
       }
       if (product.inStock < item.Quantity) {
-        return res.status(400).json({ 
+        return res.status(400).json({
           success: false,
-          message: `Sorry, only ${product.inStock} items left in stock for ${product.name}.` 
+          message: `Sorry, only ${product.inStock} items left in stock for ${product.name}.`
         });
       }
       totalPrice += item.Price * item.Quantity;
     }
 
-    // ✅ If there is enough stock for all, proceed normally and subtract
     for (const item of products) {
       await Product.findByIdAndUpdate(item.productId, {
         $inc: { inStock: -item.Quantity },
@@ -62,7 +55,6 @@ const createOrder = async (req, res) => {
       UserDetails,
     });
 
-    // تفريغ السلة بعد نجاح الشراء
     await Cart.findOneAndUpdate({ user: userId }, { items: [] });
 
     return res.status(201).json({
@@ -76,9 +68,6 @@ const createOrder = async (req, res) => {
   }
 };
 
-/**
- * 2. Cancel Order (User)
- */
 const cancelOrder = async (req, res) => {
   try {
     const orderId = req.params.id;
@@ -113,7 +102,6 @@ const cancelOrder = async (req, res) => {
     order.orderStatus = "CancelledByUser";
     await order.save();
 
-    // ✅ Restore stock since the user cancelled the order
     for (let item of order.Products) {
       await Product.findByIdAndUpdate(item.productId, {
         $inc: { inStock: item.Quantity },
@@ -133,9 +121,6 @@ const cancelOrder = async (req, res) => {
   }
 };
 
-/**
- * 3. Update Order Status & Stock Management (Admin)
- */
 const updateOrderStatus = async (req, res) => {
   try {
     const { status } = req.body;
@@ -150,7 +135,6 @@ const updateOrderStatus = async (req, res) => {
     const currentStatus = order.orderStatus;
     const newStatus = status;
 
-    // We consider Pending a deducted state now because we deduct at checkout!
     const deductedStates = ["Pending", "Prepared", "Shipped", "Received"];
     const undeductedStates = [
       "Rejected",
@@ -161,7 +145,6 @@ const updateOrderStatus = async (req, res) => {
     const isCurrentlyDeducted = deductedStates.includes(currentStatus);
     const willBeDeducted = deductedStates.includes(newStatus);
 
-    // خصم الكميات من المخزن عند تحول حالة الطلب لتجهز/شحن
     if (!isCurrentlyDeducted && willBeDeducted) {
       for (let item of order.Products) {
         await Product.findByIdAndUpdate(item.productId, {
@@ -170,7 +153,6 @@ const updateOrderStatus = async (req, res) => {
       }
     }
 
-    // إرجاع الكميات للمخزن لو تم إلغاء الطلب بعد خصمه
     if (isCurrentlyDeducted && undeductedStates.includes(newStatus)) {
       for (let item of order.Products) {
         await Product.findByIdAndUpdate(item.productId, {
@@ -192,9 +174,6 @@ const updateOrderStatus = async (req, res) => {
   }
 };
 
-/**
- * 4. Get User Orders (User)
- */
 const getUserOrders = async (req, res) => {
   try {
     const userId = req.user?._id || req.user?.id;
@@ -202,7 +181,6 @@ const getUserOrders = async (req, res) => {
       return res.status(401).json({ success: false, message: "Unauthorized: User not authenticated." });
     }
 
-    // Check both `userId` (new schema) and `user` (old schema) for backward compatibility
     const orders = await Order.find({
       $or: [{ userId: userId }, { user: userId }]
     }).sort({ createdAt: -1 });
@@ -217,9 +195,6 @@ const getUserOrders = async (req, res) => {
   }
 };
 
-/**
- * 5. Get All Orders (Admin)
- */
 const getAllOrders = async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;

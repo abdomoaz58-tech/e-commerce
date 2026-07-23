@@ -1,7 +1,6 @@
 import { Component, inject, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ConfirmDialogService } from '../../core/services/confirm-dialog.service';
-
 @Component({
   selector: 'app-confirm-dialog',
   standalone: true,
@@ -32,13 +31,11 @@ import { ConfirmDialogService } from '../../core/services/confirm-dialog.service
 })
 export class ConfirmDialogComponent {
   dialogService = inject(ConfirmDialogService);
-
   onOverlayClick(event: MouseEvent) {
     if ((event.target as HTMLElement).classList.contains('overlay')) {
       this.dialogService.close(false);
     }
   }
-
  @HostListener('document:keydown.escape')
   onEscapeKey() {
     if (this.dialogService.isOpen()) {

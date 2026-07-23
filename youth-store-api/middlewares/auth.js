@@ -1,9 +1,5 @@
 const jwt = require("jsonwebtoken");
 
-/**
- * 1. isAuth Middleware
- * Checks if the request contains a valid JWT token in the Authorization header.
- */
 const isAuth = (req, res, next) => {
   try {
     let token = req.headers.authorization;
@@ -15,15 +11,12 @@ const isAuth = (req, res, next) => {
       });
     }
 
-    // Usually token comes as "Bearer <token>"
     if (token.startsWith("Bearer ")) {
       token = token.split(" ")[1];
     }
 
-    // Verify token using the secret from environment variables
     const decoded = jwt.verify(token, process.env.JWT_SECRET || "fallback_secret");
-    
-    // Attach the decoded user data (e.g. id, role) to the request object
+
     req.user = decoded;
     next();
   } catch (error) {
@@ -34,11 +27,6 @@ const isAuth = (req, res, next) => {
   }
 };
 
-/**
- * 2. isAdmin Middleware
- * Checks if the logged-in user has Admin privileges.
- * Note: This MUST be used after the `isAuth` middleware in your routes.
- */
 const isAdmin = (req, res, next) => {
   try {
     if (!req.user) {
@@ -48,8 +36,6 @@ const isAdmin = (req, res, next) => {
       });
     }
 
-    // Assuming your JWT payload contains a role or isAdmin flag
-    // Adjust this check depending on how you structure your user data in the JWT
     if (req.user.role === "Admin" || req.user.role === "admin" || req.user.isAdmin === true) {
       next();
     } else {
@@ -66,12 +52,6 @@ const isAdmin = (req, res, next) => {
   }
 };
 
-/**
- * 3. canPurchase (isNotAdmin) Middleware
- * Enforces the rule: Admins are NOT allowed to make purchases.
- * Ensures the logged-in user is a normal user before they can add to cart or checkout.
- * Note: This MUST be used after the `isAuth` middleware in your routes.
- */
 const canPurchase = (req, res, next) => {
   try {
     if (!req.user) {

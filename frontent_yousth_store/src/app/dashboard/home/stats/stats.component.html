@@ -1,9 +1,5 @@
 <div class="neumorphic-grid">
-  
-  <!-- LEFT COLUMN: Main Overview -->
   <div class="grid-left">
-    
-    <!-- Chart Card -->
     <div class="glass-panel neo-card chart-card">
       <div class="card-header">
         <h3>Monthly Sales & Revenue</h3>
@@ -11,8 +7,6 @@
           <span class="legend-dot"></span> Revenue
         </div>
       </div>
-      
-      <!-- Top Pills for Chart -->
       <div class="chart-pills">
         <div class="pill">
           <span class="pill-label">Total Revenue</span>
@@ -27,8 +21,6 @@
           <span class="pill-value">{{ productCount() }}</span>
         </div>
       </div>
-
-      <!-- SVG Custom Chart -->
       <div class="svg-chart-container">
         <svg viewBox="0 0 600 180" class="svg-chart" preserveAspectRatio="none">
           <defs>
@@ -41,19 +33,12 @@
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>
           </defs>
-          
-          <!-- Grid lines -->
           <line x1="0" y1="40" x2="600" y2="40" stroke="rgba(0,0,0,0.05)" stroke-width="1"/>
           <line x1="0" y1="100" x2="600" y2="100" stroke="rgba(0,0,0,0.05)" stroke-width="1"/>
           <line x1="0" y1="160" x2="600" y2="160" stroke="rgba(0,0,0,0.05)" stroke-width="1"/>
-          
-          <!-- Filled Gradient -->
           <path [attr.d]="chartPath()" fill="url(#chartGradient)" />
-          
-          <!-- Line -->
           <path [attr.d]="chartPath().split('L 600')[0]" fill="none" stroke="#8b5cf6" stroke-width="4" filter="url(#glow)" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        
         <div class="chart-x-axis">
           @for (label of chartLabels(); track label) {
             <span>{{ label }}</span>
@@ -61,8 +46,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Bottom Metric Progress Grid -->
     <div class="progress-grid mt-4">
       @for (item of stockProgress(); track item.name) {
         <div class="glass-panel neo-card progress-card">
@@ -83,11 +66,7 @@
       }
     </div>
   </div>
-
-  <!-- RIGHT COLUMN: Quick Stats & Activity -->
   <div class="grid-right">
-    
-    <!-- Quick Stat Cards -->
     <div class="quick-stats">
       <div class="glass-panel neo-card stat-pill stat-warning">
         <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
@@ -96,7 +75,6 @@
           <p>{{ lowStockProducts().length }} Items</p>
         </div>
       </div>
-      
       <div class="glass-panel neo-card stat-pill stat-info">
         <div class="stat-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
         <div class="stat-content">
@@ -105,14 +83,11 @@
         </div>
       </div>
     </div>
-
-    <!-- Right-Side Activity Panel -->
     <div class="glass-panel neo-card activity-panel mt-4">
       <div class="card-header">
         <h3>Recent Orders</h3>
         <a routerLink="/dashboard/orders" class="text-primary text-sm">View All</a>
       </div>
-      
       <div class="activity-feed">
         @for (order of recentOrders(); track order._id) {
           <div class="feed-item">
@@ -141,7 +116,5 @@
         }
       </div>
     </div>
-    
   </div>
-
 </div>

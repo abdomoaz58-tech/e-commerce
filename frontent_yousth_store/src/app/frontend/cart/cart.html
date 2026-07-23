@@ -3,7 +3,6 @@
     <div class="cart-header">
       <h2 class="section-title">Your Shopping Cart</h2>
     </div>
-
     @if (cartItems().length === 0) {
       <div class="glass-panel text-center empty-cart">
         <i class="fa-solid fa-cart-arrow-down fa-4x mb-4 text-muted"></i>
@@ -13,7 +12,6 @@
       </div>
     } @else {
       <div class="cart-content">
-        <!-- Cart Items List -->
         <div class="cart-items">
           @for (item of cartItems(); track item.productId) {
             <div class="glass-panel cart-item-card">
@@ -26,7 +24,6 @@
                   <p class="item-price">${{ item.Price.toFixed(2) }}</p>
                 </div>
               </div>
-              
               <div class="item-actions">
                 <div class="quantity-controls">
                   <button class="btn-qty" (click)="updateQuantity(item.productId, -1)"><i class="fa-solid fa-minus"></i></button>
@@ -37,12 +34,10 @@
                     [disabled]="item.Quantity >= item.inStock!"
                   ><i class="fa-solid fa-plus"></i></button>
                 </div>
-
                 <div class="item-subtotal">
                   <p class="subtotal-label">Subtotal</p>
                   <p class="subtotal-value">${{ (item.Price * item.Quantity).toFixed(2) }}</p>
                 </div>
-
                 <button class="btn-remove" (click)="removeItem(item.productId)" title="Remove item">
                   <i class="fa-solid fa-trash-can"></i>
                 </button>
@@ -50,8 +45,6 @@
             </div>
           }
         </div>
-
-        <!-- Cart Summary Box -->
         <div class="cart-sidebar">
           <div class="glass-panel cart-summary">
             <h3>Order Summary</h3>
