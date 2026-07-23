@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Store API Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #818cf8 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .method-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .get { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .post { background-color: rgba(99, 102, 241, 0.2); color: #818cf8; }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        button.secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        button.secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            box-shadow: none;
+        }
+
+        .response-area {
+            grid-column: 1 / -1;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .response-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .status-pill {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-success { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .status-error { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        pre {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            color: #a5b4fc;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            max-height: 500px;
+        }
+        
+        /* Custom Scrollbar for pre */
+        pre::-webkit-scrollbar { width: 8px; height: 8px; }
+        pre::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 4px; }
+        pre::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>API Testing Dashboard</h1>
+        <p>Interactive playground for Youth Store API</p>
+    </header>
+
+    <div class="container">
+        <!-- Configuration Card -->
+        <div class="card">
+            <h3>⚙️ Global Settings</h3>
+            <div class="input-group">
+                <label>Base API URL</label>
+                <input type="text" id="baseUrl" value="http://localhost:5000/api">
+            </div>
+            <div class="input-group">
+                <label>JWT Auth Token (For Protected Routes)</label>
+                <input type="text" id="jwtToken" placeholder="Paste your Bearer token here...">
+            </div>
+        </div>
+
+        <!-- Products API Card -->
+        <div class="card">
+            <h3><span class="method-badge get">GET</span> Products</h3>
+            <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem;">
+                Test standard retrieval, popular items, and new arrivals.
+            </p>
+            <div class="btn-group">
+                <button onclick="fetchAPI('/products')">All Products</button>
+                <button class="secondary" onclick="fetchAPI('/products?popular=true')">Most Popular</button>
+                <button class="secondary" onclick="fetchAPI('/products?newArrival=true')">New Arrivals</button>
+            </div>
+        </div>
+
+        <!-- Categories API Card -->
+        <div class="card">
+            <h3><span class="method-badge get">GET</span> Categories</h3>
+            <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem;">
+                Fetch all active categories.
+            </p>
+            <div class="btn-group">
+                <button onclick="fetchAPI('/categories')">Fetch Categories</button>
+            </div>
+        </div>
+
+        <!-- Cart API Card -->
+        <div class="card">
+            <h3><span class="method-badge get">GET</span> Cart (Protected)</h3>
+            <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem;">
+                Requires JWT token above. Tests your price-syncing logic!
+            </p>
+            <div class="btn-group">
+                <button onclick="fetchAPI('/cart')">Fetch My Cart</button>
+            </div>
+        </div>
+
+        <!-- Output Area -->
+        <div class="response-area">
+            <div class="response-header">
+                <h3>Live Response JSON</h3>
+                <span id="statusCode" class="status-pill" style="display: none;"></span>
+            </div>
+            <pre id="jsonOutput">Hit a button above to send a request...</pre>
+        </div>
+    </div>
+
+    <script>
+        async function fetchAPI(endpoint, method = 'GET', body = null) {
+            const baseUrl = document.getElementById('baseUrl').value;
+            const token = document.getElementById('jwtToken').value;
+            const output = document.getElementById('jsonOutput');
+            const statusBadge = document.getElementById('statusCode');
+
+            output.innerText = 'Loading...';
+            statusBadge.style.display = 'none';
+
+            try {
+                const headers = {
+                    'Content-Type': 'application/json'
+                };
+
+                if (token) {
+                    // Automatically add Bearer if they forgot
+                    headers['Authorization'] = token.startsWith('Bearer ') ? token : `Bearer ${token}`;
+                }
+
+                const options = { method, headers };
+                if (body) options.body = JSON.stringify(body);
+
+                const response = await fetch(`${baseUrl}${endpoint}`, options);
+                const data = await response.json();
+
+                // Update Status Badge
+                statusBadge.style.display = 'block';
+                statusBadge.innerText = `${response.status} ${response.statusText}`;
+                
+                if (response.ok) {
+                    statusBadge.className = 'status-pill status-success';
+                } else {
+                    statusBadge.className = 'status-pill status-error';
+                }
+
+                // Beautifully format the JSON
+                output.innerText = JSON.stringify(data, null, 4);
+
+            } catch (error) {
+                statusBadge.style.display = 'block';
+                statusBadge.innerText = 'Network Error';
+                statusBadge.className = 'status-pill status-error';
+                output.innerText = `Fetch failed. Is your server running on ${baseUrl}?\n\nDetails: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
